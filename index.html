@@ -16,7 +16,11 @@
       padding: 28px 22px; max-width: 380px; width: 100%;
       box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
     }
-    h1 { font-size: 22px; letter-spacing: 3px; margin: 0 0 8px; }
+    h1 { font-size: 22px; letter-spacing: 3px; margin: 0 0 6px; }
+    .event-title {
+      color: #D4AF37; font-size: 16px; font-weight: 700;
+      letter-spacing: 1px; margin: 0 0 16px; text-transform: uppercase;
+    }
     p { color: #ccc; font-size: 14px; margin-bottom: 24px; }
     .btn {
       display: block; background: linear-gradient(135deg, #E5C158, #D4AF37);
@@ -28,12 +32,19 @@
 <body>
   <div class="card">
     <h1>CÁMARA 360</h1>
+    <div id="eventDisplay" class="event-title"></div>
     <p>Tu video está listo. Toca el botón para guardarlo en tu teléfono:</p>
     <a id="dlBtn" class="btn" href="#">⬇ DESCARGAR VIDEO</a>
   </div>
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
+    const evento = params.get('evento');
+
+    if (evento) {
+      document.getElementById('eventDisplay').textContent = evento;
+    }
+
     if (id) {
       const domain = "drive.usercontent.google" + ".com";
       const downloadUrl = "https://" + domain + "/download?id=" + id + "&export=download";
