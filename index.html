@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cámara 360 - Descarga tu Video</title>
+  <style>
+    body {
+      margin: 0; background: #0A0A0E; color: #F3E5AB;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 100vh; text-align: center; padding: 20px;
+    }
+    .card {
+      background: #14141C; border: 1.5px solid #D4AF37; border-radius: 22px;
+      padding: 28px 22px; max-width: 380px; width: 100%;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+    h1 { font-size: 22px; letter-spacing: 3px; margin: 0 0 8px; }
+    p { color: #ccc; font-size: 14px; margin-bottom: 24px; }
+    .btn {
+      display: block; background: linear-gradient(135deg, #E5C158, #D4AF37);
+      color: #0A0A0E; text-decoration: none; font-weight: 800;
+      padding: 16px; border-radius: 14px; letter-spacing: 1.5px; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CÁMARA 360</h1>
+    <p>Tu video está listo. Toca el botón para guardarlo en tu teléfono:</p>
+    <a id="dlBtn" class="btn" href="#">⬇ DESCARGAR VIDEO</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (id) {
+      const domain = "drive.usercontent.google" + ".com";
+      const downloadUrl = "https://" + domain + "/download?id=" + id + "&export=download";
+      document.getElementById('dlBtn').href = downloadUrl;
+      setTimeout(() => { window.location.href = downloadUrl; }, 1000);
+    }
+  </script>
+</body>
+</html>
